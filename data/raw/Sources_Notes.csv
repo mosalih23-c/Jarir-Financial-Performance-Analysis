@@ -1,0 +1,8 @@
+Type,Item,Source_or_URL,Notes
+Source,Jarir Marketing Company Board of Directors Annual Report 2025 (official PDF),https://wps-media.jarir.com/wp-content/uploads/2026/04/JB_AnnualReport_2025_EN.pdf,"Financial Performance section, printed pages 40–45; PDF pages 20–22."
+Source,Jarir Marketing Company Board of Directors Annual Report 2024 (official PDF),https://wps-media.jarir.com/wp-content/uploads/2025/05/JB_Board-Report_2024_EN.pdf,"Financial Performance section, printed pages 36–41; PDF pages 18–20."
+Source,Jarir Marketing Company Board of Directors Annual Report 2023 (official PDF),https://wps-media.jarir.com/wp-content/uploads/2024/04/JB_Board-Report_2023_EN.pdf,Used for historical context; verify detailed 2023 statements before adding more line items.
+Method,Annual historical series,2025 annual-report five-year charts,Chart values rounded to nearest SAR million; not a substitute for audited statement line items.
+Method,2023–2025 income summary,2025 annual report summary table and 2024 annual report,2023–2025 values as shown in company reports; sales comparisons are reclassified in 2025 report.
+Caution,Not full audited statements,"This is a curated extract of summary figures, not complete balance sheet/income statement/cash flow statement line-by-line.",Do not describe this workbook as a complete audited financial statement dataset.
+Caution,2024 total assets,"2024 annual report reports 4,273m SAR; confirm chart series before interpreting subcategories.",Use source report chart/notes for final reconciliation.

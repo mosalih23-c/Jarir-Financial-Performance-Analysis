@@ -1,0 +1,7 @@
+expression ExcelPath = "D:\Jarir_Ready_Extracted_Data\Jarir-Financial-Performance-Analysis\excel\Jarir_Financial_Analysis_Final.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b49d1048-7734-52db-843e-017d9174dce7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

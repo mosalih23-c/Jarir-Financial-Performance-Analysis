@@ -1,0 +1,52 @@
+table 'Fact_Geography'
+	lineageTag: 46c71ca2-9d8b-5eaf-8106-2dc88dd0c00c
+
+	column 'Fiscal_Year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d855792f-94f3-5f2a-ad24-52218916d4e9
+		summarizeBy: none
+		sourceColumn: Fiscal_Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Region'
+		dataType: string
+		lineageTag: f1e03f18-4e35-5712-b5be-f88334544ed3
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	column 'Sales'
+		dataType: double
+		formatString: #,##0
+		lineageTag: ae0f0fdf-e03b-550c-816d-fbc91175a4d9
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = User
+
+	column 'Net_Profit'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 6214d7fb-9135-5728-8d8d-d7a3ed99ce8b
+		summarizeBy: sum
+		sourceColumn: Net_Profit
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact_Geography' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(ExcelPath), null, true),
+				    Geo = Source{[Item="tbl_Geography",Kind="Table"]}[Data],
+				    RemovedBlankRows = Table.SelectRows(Geo, each [Fiscal_Year] <> null),
+				    ChangedTypes = Table.TransformColumnTypes(RemovedBlankRows, {{"Fiscal_Year", Int64.Type}, {"Region", type text}, {"Sales", type number}, {"Net_Profit", type number}}),
+				    CleanRegion = Table.TransformColumns(ChangedTypes, {{"Region", each Text.Trim(Text.Clean(_)), type text}})
+				in
+				    CleanRegion
+
+	annotation PBI_ResultType = Table

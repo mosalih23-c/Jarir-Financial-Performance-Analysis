@@ -1,0 +1,465 @@
+table '_Measures'
+	lineageTag: ab061cae-26c8-5956-a6eb-4d89b82e8575
+
+	/// Latest fiscal year in the current filter context.
+	measure 'Selected Year' = MAX ( Dim_Year[Fiscal_Year] )
+		formatString: 0
+		displayFolder: 0 Context
+		lineageTag: 4412eed2-afd2-5203-a3fe-2e7f36ce08fc
+
+	/// Sales, SAR million — comparable basis (2025 annual report).
+	measure 'Sales' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Sales] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 1 Revenue
+		lineageTag: c6ff804c-af33-5b02-8c15-0f2b0bb0b654
+
+	measure 'Sales PY' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Sales] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y - 1 )
+		formatString: #,##0
+		displayFolder: 1 Revenue
+		lineageTag: 12804511-515f-5ec5-bdf1-d6d63d597934
+
+	measure 'Sales YoY %' =
+			VAR cur = [Sales]
+			VAR prev = [Sales PY]
+			RETURN
+			    IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( prev ), DIVIDE ( cur - prev, prev ) )
+		formatString: 0.0%
+		displayFolder: 1 Revenue
+		lineageTag: 25e57c81-7af4-5089-8e4b-9f855805c174
+
+	/// Sales as first published (before 2025 reclassification).
+	measure 'Sales Original Reported' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Sales_Original_Reported] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 1 Revenue
+		lineageTag: a8c72f14-c961-5a62-ab67-2d8cc6ab4b2e
+
+	/// Compound annual growth from the first year (2021) to the selected year.
+	measure 'Revenue CAGR' =
+			VAR y1 = CALCULATE ( MIN ( Fact_Annual[Fiscal_Year] ), REMOVEFILTERS ( Dim_Year ) )
+			VAR y2 = MAX ( Dim_Year[Fiscal_Year] )
+			VAR v1 = CALCULATE ( SUM ( Fact_Annual[Sales] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y1 )
+			VAR v2 = [Sales]
+			RETURN
+			    IF ( y2 > y1, ( v2 / v1 ) ^ ( 1 / ( y2 - y1 ) ) - 1 )
+		formatString: 0.0%
+		displayFolder: 1 Revenue
+		lineageTag: d28efba8-5d9d-50db-a6ef-c497f991ebbd
+
+	measure 'Gross Profit' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Gross_Profit] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 2 Profitability
+		lineageTag: a40a380a-8ad1-512d-8ab5-506646bef9e7
+
+	measure 'Operating Profit' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Operating_Profit] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 2 Profitability
+		lineageTag: 7611c587-e231-54cd-910a-50624d5fb2d5
+
+	measure 'Profit Before Zakat' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Profit_Before_Zakat_Tax] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 2 Profitability
+		lineageTag: 49c35665-59f1-59db-898e-2deb3b59d62e
+
+	measure 'Net Profit' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Net_Profit] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 2 Profitability
+		lineageTag: f52949dc-a968-512d-83c5-01ca75f4d036
+
+	measure 'Gross Profit PY' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Gross_Profit] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y - 1 )
+		formatString: #,##0
+		displayFolder: 2 Profitability
+		lineageTag: 7a117e75-5f01-5885-abd8-ec7b2e9db4c3
+
+	measure 'Gross Profit YoY %' =
+			VAR cur = [Gross Profit]
+			VAR prev = [Gross Profit PY]
+			RETURN
+			    IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( prev ), DIVIDE ( cur - prev, prev ) )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: ef1f99c9-3273-578f-8a92-aeb22ca853bd
+
+	measure 'Operating Profit PY' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Operating_Profit] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y - 1 )
+		formatString: #,##0
+		displayFolder: 2 Profitability
+		lineageTag: bbff7cb3-d24d-5673-a290-15c47e11a0d3
+
+	measure 'Operating Profit YoY %' =
+			VAR cur = [Operating Profit]
+			VAR prev = [Operating Profit PY]
+			RETURN
+			    IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( prev ), DIVIDE ( cur - prev, prev ) )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: 816ab900-3302-5077-8d3b-2b0199853bf6
+
+	measure 'Net Profit PY' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Net_Profit] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y - 1 )
+		formatString: #,##0
+		displayFolder: 2 Profitability
+		lineageTag: 8a7213bf-be27-5253-9441-c0d369b985ff
+
+	measure 'Net Profit YoY %' =
+			VAR cur = [Net Profit]
+			VAR prev = [Net Profit PY]
+			RETURN
+			    IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( prev ), DIVIDE ( cur - prev, prev ) )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: e8c37b7e-848d-5316-8b33-520c6ef1fee9
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Sales] )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: 5d7bd565-e11d-5009-b941-7d8adf76e7e7
+
+	measure 'Operating Margin %' = DIVIDE ( [Operating Profit], [Sales] )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: c3bc8c88-9226-59bf-9292-d6e91780ae2e
+
+	measure 'Pre-tax Margin %' = DIVIDE ( [Profit Before Zakat], [Sales] )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: 3732eb8c-17d2-5f69-98e3-9d4d4b75718d
+
+	measure 'Net Margin %' = DIVIDE ( [Net Profit], [Sales] )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: c0082522-3101-58df-b192-76cde907cf76
+
+	measure 'Net Profit CAGR' =
+			VAR y1 = CALCULATE ( MIN ( Fact_Annual[Fiscal_Year] ), REMOVEFILTERS ( Dim_Year ) )
+			VAR y2 = MAX ( Dim_Year[Fiscal_Year] )
+			VAR v1 = CALCULATE ( SUM ( Fact_Annual[Net_Profit] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y1 )
+			VAR v2 = [Net Profit]
+			RETURN
+			    IF ( y2 > y1, ( v2 / v1 ) ^ ( 1 / ( y2 - y1 ) ) - 1 )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: ca083a1d-d8af-50e9-8f1e-867835fbbcff
+
+	/// Net profit growth minus sales growth.
+	measure 'Profit Growth Gap (pp)' = IF ( NOT ISBLANK ( [Net Profit YoY %] ) && NOT ISBLANK ( [Sales YoY %] ), [Net Profit YoY %] - [Sales YoY %] )
+		formatString: 0.0%
+		displayFolder: 2 Profitability
+		lineageTag: fb839cc2-a561-58f9-8f71-10e2f81d5069
+
+	/// Derived: Sales − Gross Profit.
+	measure 'Cost of Sales' = IF ( NOT ISBLANK ( [Gross Profit] ), [Sales] - [Gross Profit] )
+		formatString: #,##0
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: e9d84a65-e49a-5428-9c67-7dcac1004125
+
+	/// Derived: Gross Profit − Operating Profit.
+	measure 'Operating Expenses' = IF ( NOT ISBLANK ( [Gross Profit] ) && NOT ISBLANK ( [Operating Profit] ), [Gross Profit] - [Operating Profit] )
+		formatString: #,##0
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: 2e90cac3-7147-502b-b01c-c0d8e4b318f6
+
+	/// Derived: Operating Profit − Profit Before Zakat.
+	measure 'Non-Operating Items' = IF ( NOT ISBLANK ( [Operating Profit] ) && NOT ISBLANK ( [Profit Before Zakat] ), [Operating Profit] - [Profit Before Zakat] )
+		formatString: #,##0
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: 0e47a61c-cb87-5467-ba8e-1007608813d3
+
+	/// Derived: Profit Before Zakat − Net Profit.
+	measure 'Zakat & Tax' = IF ( NOT ISBLANK ( [Profit Before Zakat] ) && NOT ISBLANK ( [Net Profit] ), [Profit Before Zakat] - [Net Profit] )
+		formatString: #,##0
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: baed2c63-ae38-5ab4-842f-472494615c23
+
+	/// All costs incl. zakat: Sales − Net Profit.
+	measure 'Total Costs' = [Sales] - [Net Profit]
+		formatString: #,##0
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: 7a7fa8ae-5939-5b07-8ceb-2e5f9e27a527
+
+	measure 'Cost of Sales %' = DIVIDE ( [Cost of Sales], [Sales] )
+		formatString: 0.0%
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: 9b306eec-8723-5261-83fd-e30cf1e6c9fd
+
+	measure 'Opex % of Sales' = DIVIDE ( [Operating Expenses], [Sales] )
+		formatString: 0.0%
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: b8ad1c51-12f9-5393-933d-a9cc9debde66
+
+	measure 'Total Cost %' = DIVIDE ( [Total Costs], [Sales] )
+		formatString: 0.0%
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: 550fc8b5-9703-5549-9404-d923e8e02371
+
+	measure 'Effective Zakat Rate' = DIVIDE ( [Zakat & Tax], [Profit Before Zakat] )
+		formatString: 0.0%
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: 52fd2983-f57c-5dbf-b4d4-478fb8e90fdc
+
+	measure 'Opex PY' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( [Operating Expenses], REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y - 1 )
+		formatString: #,##0
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: 01753047-7165-566c-af71-eac5ca748572
+
+	measure 'Opex YoY %' =
+			VAR cur = [Operating Expenses]
+			VAR prev = [Opex PY]
+			RETURN
+			    IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( prev ), DIVIDE ( cur - prev, prev ) )
+		formatString: 0.0%
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: d80bc244-01d7-5f27-b0a6-623c21fdc792
+
+	/// Sales ÷ year-end total assets.
+	measure 'Asset Turnover' = DIVIDE ( [Sales], [Total Assets] )
+		formatString: 0.00
+		displayFolder: 3 Cost & Efficiency
+		lineageTag: 6bb60663-b83f-5391-84c5-216fd63a209e
+
+	measure 'Total Assets' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Total_Assets] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 4 Financial Position
+		lineageTag: 6dd819c1-d114-5b13-b48a-152e785df444
+
+	measure 'Current Assets' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Current_Assets] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 4 Financial Position
+		lineageTag: 35a60c55-08d2-557f-9c4f-b3856aef52c7
+
+	measure 'Non-Current Assets' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Non_Current_Assets] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 4 Financial Position
+		lineageTag: 644375de-b0b5-533f-b973-e5b6d9c5b382
+
+	measure 'Shareholders Equity' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Shareholders_Equity] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 4 Financial Position
+		lineageTag: e1f1f3ec-8273-597b-bcfb-70f99c47e3a6
+
+	measure 'Current Liabilities' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Current_Liabilities] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 4 Financial Position
+		lineageTag: 962e4897-13fb-5976-b535-16166566dbc9
+
+	measure 'Long-Term Liabilities' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Long_Term_Liabilities] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 4 Financial Position
+		lineageTag: aec35b72-d405-5943-8766-9d52aa7f1713
+
+	measure 'Total Liabilities' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Total_Liabilities] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 4 Financial Position
+		lineageTag: b923e409-afaf-5d9e-9678-48625a700cd1
+
+	measure 'Working Capital' = [Current Assets] - [Current Liabilities]
+		formatString: #,##0
+		displayFolder: 4 Financial Position
+		lineageTag: c10fbefd-3827-5a9b-89d0-9cbe9b2ffcb7
+
+	measure 'Current Ratio' = DIVIDE ( [Current Assets], [Current Liabilities] )
+		formatString: 0.00
+		displayFolder: 4 Financial Position
+		lineageTag: f24d7d6f-6bd0-5325-9cd5-3a6fcbbee053
+
+	measure 'Liabilities to Equity' = DIVIDE ( [Total Liabilities], [Shareholders Equity] )
+		formatString: 0.00
+		displayFolder: 4 Financial Position
+		lineageTag: ee62cf07-b98a-52ed-b5c8-eb2ad99cc49e
+
+	measure 'Equity Ratio' = DIVIDE ( [Shareholders Equity], [Total Assets] )
+		formatString: 0.0%
+		displayFolder: 4 Financial Position
+		lineageTag: 1bf33f2a-eeac-5aff-ae4a-5d3a6dc285ad
+
+	/// Net profit ÷ year-end equity.
+	measure 'ROE' = DIVIDE ( [Net Profit], [Shareholders Equity] )
+		formatString: 0.0%
+		displayFolder: 4 Financial Position
+		lineageTag: 19b6c18b-fbad-583b-a485-ba180ed79d4f
+
+	/// Net profit ÷ year-end total assets.
+	measure 'ROA' = DIVIDE ( [Net Profit], [Total Assets] )
+		formatString: 0.0%
+		displayFolder: 4 Financial Position
+		lineageTag: c8f45e94-154c-50d3-841f-b0ec9cd60c8e
+
+	measure 'Operating Cash Flow' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Operating_Cash_Flow] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 5 Cash Flow
+		lineageTag: 3baa3a6f-5c42-5f35-aa49-72b8d0158a2b
+
+	measure 'Operating Cash Flow PY' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Operating_Cash_Flow] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y - 1 )
+		formatString: #,##0
+		displayFolder: 5 Cash Flow
+		lineageTag: aff2b185-88b5-5bf5-93ec-27772462fe39
+
+	measure 'Operating Cash Flow YoY %' =
+			VAR cur = [Operating Cash Flow]
+			VAR prev = [Operating Cash Flow PY]
+			RETURN
+			    IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( prev ), DIVIDE ( cur - prev, prev ) )
+		formatString: 0.0%
+		displayFolder: 5 Cash Flow
+		lineageTag: 98de3ca0-5c87-573d-9e80-2a3c489cdb72
+
+	/// Dividends distributed for the year (2025 annual report).
+	measure 'Dividends' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Annual[Dividends_Distributed] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 5 Cash Flow
+		lineageTag: ad6a3679-4083-5bef-9046-83d6f5c7347c
+
+	/// Operating cash flow ÷ net profit.
+	measure 'Cash Conversion' = DIVIDE ( [Operating Cash Flow], [Net Profit] )
+		formatString: 0.00
+		displayFolder: 5 Cash Flow
+		lineageTag: a45a5b29-7f25-5a76-9128-7a5328ff9672
+
+	measure 'OCF Margin %' = DIVIDE ( [Operating Cash Flow], [Sales] )
+		formatString: 0.0%
+		displayFolder: 5 Cash Flow
+		lineageTag: 65c4507f-dd18-5e31-b650-e1249eefdd6c
+
+	measure 'Dividend Payout %' = DIVIDE ( [Dividends], [Net Profit] )
+		formatString: 0.0%
+		displayFolder: 5 Cash Flow
+		lineageTag: bd18972a-40ca-5f0c-b11a-fa26e891ba8d
+
+	measure 'OCF After Dividends' = [Operating Cash Flow] - [Dividends]
+		formatString: #,##0
+		displayFolder: 5 Cash Flow
+		lineageTag: b1b731b0-1a4c-5f91-9101-d611e28eb1a5
+
+	/// Sales by region, originally reported basis.
+	measure 'Region Sales' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Geography[Sales] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 6 Geography
+		lineageTag: 6f469214-16c0-5b49-9b5b-e87567228ccd
+
+	measure 'Region Sales PY' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Geography[Sales] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y - 1 )
+		formatString: #,##0
+		displayFolder: 6 Geography
+		lineageTag: 07b779c8-d15c-585b-9d1a-cb994257c694
+
+	measure 'Region Sales YoY %' =
+			VAR cur = [Region Sales]
+			VAR prev = [Region Sales PY]
+			RETURN
+			    IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( prev ), DIVIDE ( cur - prev, prev ) )
+		formatString: 0.0%
+		displayFolder: 6 Geography
+		lineageTag: 2f651c81-e9ed-5bbc-ac51-a840a0d8b5e4
+
+	measure 'Region Net Profit' =
+			VAR y = MAX ( Dim_Year[Fiscal_Year] )
+			RETURN
+			    CALCULATE ( SUM ( Fact_Geography[Net_Profit] ), REMOVEFILTERS ( Dim_Year ), Dim_Year[Fiscal_Year] = y )
+		formatString: #,##0
+		displayFolder: 6 Geography
+		lineageTag: 6b024992-81c3-55ed-8b9b-6bf9661edc61
+
+	measure 'Region Sales Share %' = DIVIDE ( [Region Sales], CALCULATE ( [Region Sales], REMOVEFILTERS ( Fact_Geography[Region] ) ) )
+		formatString: 0.0%
+		displayFolder: 6 Geography
+		lineageTag: 4e57689d-d6aa-5195-8e41-cfbf2847e999
+
+	measure 'Region Profit Share %' = DIVIDE ( [Region Net Profit], CALCULATE ( [Region Net Profit], REMOVEFILTERS ( Fact_Geography[Region] ) ) )
+		formatString: 0.0%
+		displayFolder: 6 Geography
+		lineageTag: 5168c7d3-bd37-5dd9-b852-efe00d48945c
+
+	measure 'Region Net Margin %' = DIVIDE ( [Region Net Profit], [Region Sales] )
+		formatString: 0.0%
+		displayFolder: 6 Geography
+		lineageTag: 8c17273d-441e-50cf-80de-efff9abab9dc
+
+	/// Egypt & other GCC share of sales.
+	measure 'Intl Sales Share %' = CALCULATE ( [Region Sales Share %], Fact_Geography[Region] = "Egypt and Other GCC" )
+		formatString: 0.0%
+		displayFolder: 6 Geography
+		lineageTag: f17225cd-21b9-5a96-a7e4-e72a8642aea9
+
+	column 'Dummy'
+		dataType: string
+		isHidden
+		lineageTag: 21f6c16a-caed-5acf-9999-2714f7c88665
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = User
+
+	partition '_Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

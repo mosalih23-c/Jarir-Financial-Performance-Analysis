@@ -1,0 +1,162 @@
+table 'Fact_Annual'
+	lineageTag: 79c56e02-097e-56f1-ad21-cbac6c7dbe9d
+
+	column 'Fiscal_Year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42f37735-2298-572c-972d-ad680a0a65b2
+		summarizeBy: none
+		sourceColumn: Fiscal_Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Sales'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 75950010-32e4-55bb-bc33-9d79f0c94c97
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = User
+
+	column 'Sales_Original_Reported'
+		dataType: double
+		formatString: #,##0
+		lineageTag: c1e8949a-fd96-5b2c-8a8e-1cabed3f4cc7
+		summarizeBy: sum
+		sourceColumn: Sales_Original_Reported
+
+		annotation SummarizationSetBy = User
+
+	column 'Gross_Profit'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 8378b9a8-d9d7-5f58-9c9f-c9ef3e31546a
+		summarizeBy: sum
+		sourceColumn: Gross_Profit
+
+		annotation SummarizationSetBy = User
+
+	column 'Operating_Profit'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 8603a236-e868-50db-9c71-da2f959bf9ef
+		summarizeBy: sum
+		sourceColumn: Operating_Profit
+
+		annotation SummarizationSetBy = User
+
+	column 'Profit_Before_Zakat_Tax'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 68ea7951-98b8-568e-9673-ce1eaa6d2e54
+		summarizeBy: sum
+		sourceColumn: Profit_Before_Zakat_Tax
+
+		annotation SummarizationSetBy = User
+
+	column 'Net_Profit'
+		dataType: double
+		formatString: #,##0
+		lineageTag: e874c000-ef8b-5816-bac4-8fcfced398e1
+		summarizeBy: sum
+		sourceColumn: Net_Profit
+
+		annotation SummarizationSetBy = User
+
+	column 'Total_Assets'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 91a32dd6-44de-57f8-a3bf-9e20da518418
+		summarizeBy: sum
+		sourceColumn: Total_Assets
+
+		annotation SummarizationSetBy = User
+
+	column 'Non_Current_Assets'
+		dataType: double
+		formatString: #,##0
+		lineageTag: fc9c2634-7c56-522d-9b3c-cf2d34c8da05
+		summarizeBy: sum
+		sourceColumn: Non_Current_Assets
+
+		annotation SummarizationSetBy = User
+
+	column 'Current_Assets'
+		dataType: double
+		formatString: #,##0
+		lineageTag: a06cd2ed-50f3-5c44-9052-aa412b6bc7e9
+		summarizeBy: sum
+		sourceColumn: Current_Assets
+
+		annotation SummarizationSetBy = User
+
+	column 'Shareholders_Equity'
+		dataType: double
+		formatString: #,##0
+		lineageTag: ea28626c-7145-5d44-9fa0-ec6224a5a8ed
+		summarizeBy: sum
+		sourceColumn: Shareholders_Equity
+
+		annotation SummarizationSetBy = User
+
+	column 'Current_Liabilities'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 4ddfb323-234f-5ecd-9d68-71cd498dc9a0
+		summarizeBy: sum
+		sourceColumn: Current_Liabilities
+
+		annotation SummarizationSetBy = User
+
+	column 'Long_Term_Liabilities'
+		dataType: double
+		formatString: #,##0
+		lineageTag: cf896c38-3553-5152-9af0-2fe7f9d45f24
+		summarizeBy: sum
+		sourceColumn: Long_Term_Liabilities
+
+		annotation SummarizationSetBy = User
+
+	column 'Operating_Cash_Flow'
+		dataType: double
+		formatString: #,##0
+		lineageTag: b449bbae-f7dc-5fb7-bd77-1d9cf7b4f51b
+		summarizeBy: sum
+		sourceColumn: Operating_Cash_Flow
+
+		annotation SummarizationSetBy = User
+
+	column 'Dividends_Distributed'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 2684c9bd-99ac-5c7e-81c0-7cadedf68ec5
+		summarizeBy: sum
+		sourceColumn: Dividends_Distributed
+
+		annotation SummarizationSetBy = User
+
+	column 'Total_Liabilities'
+		dataType: double
+		formatString: #,##0
+		lineageTag: 056e5564-ef61-5897-b987-71effb3c1a9d
+		summarizeBy: sum
+		sourceColumn: Total_Liabilities
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact_Annual' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(ExcelPath), null, true),
+				    Annual = Source{[Item="tbl_Annual",Kind="Table"]}[Data],
+				    RemovedBlankRows = Table.SelectRows(Annual, each [Fiscal_Year] <> null),
+				    ChangedTypes = Table.TransformColumnTypes(RemovedBlankRows, {{"Fiscal_Year", Int64.Type}, {"Sales", type number}, {"Sales_Original_Reported", type number}, {"Gross_Profit", type number}, {"Operating_Profit", type number}, {"Profit_Before_Zakat_Tax", type number}, {"Net_Profit", type number}, {"Total_Assets", type number}, {"Non_Current_Assets", type number}, {"Current_Assets", type number}, {"Shareholders_Equity", type number}, {"Current_Liabilities", type number}, {"Long_Term_Liabilities", type number}, {"Operating_Cash_Flow", type number}, {"Dividends_Distributed", type number}}),
+				    AddedTotalLiabilities = Table.AddColumn(ChangedTypes, "Total_Liabilities", each [Current_Liabilities] + [Long_Term_Liabilities], type number),
+				    Sorted = Table.Sort(AddedTotalLiabilities, {{"Fiscal_Year", Order.Ascending}})
+				in
+				    Sorted
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "JarirTheme.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "JarirTheme.json",
+          "path": "JarirTheme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "icon_assets.png",
+          "path": "icon_assets.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_cagr.png",
+          "path": "icon_cagr.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_cash.png",
+          "path": "icon_cash.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_conversion.png",
+          "path": "icon_conversion.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_cost.png",
+          "path": "icon_cost.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_dividend.png",
+          "path": "icon_dividend.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_equity.png",
+          "path": "icon_equity.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_gross.png",
+          "path": "icon_gross.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_growth.png",
+          "path": "icon_growth.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_leverage.png",
+          "path": "icon_leverage.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_margin.png",
+          "path": "icon_margin.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_opex.png",
+          "path": "icon_opex.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_opmargin.png",
+          "path": "icon_opmargin.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_profit.png",
+          "path": "icon_profit.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_ratio.png",
+          "path": "icon_ratio.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_roe.png",
+          "path": "icon_roe.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_sales.png",
+          "path": "icon_sales.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_turnover.png",
+          "path": "icon_turnover.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_zakat.png",
+          "path": "icon_zakat.png",
+          "type": "Image"
+        },
+        {
+          "name": "jarir_logo_full.png",
+          "path": "jarir_logo_full.png",
+          "type": "Image"
+        },
+        {
+          "name": "jarir_mark_white.png",
+          "path": "jarir_mark_white.png",
+          "type": "Image"
+        },
+        {
+          "name": "red_bar.png",
+          "path": "red_bar.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

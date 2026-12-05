@@ -1,0 +1,8 @@
+relationship df469c7c-cb48-58ff-8ad8-73c4ecf0be8c
+	fromColumn: Fact_Annual.Fiscal_Year
+	toColumn: Dim_Year.Fiscal_Year
+
+relationship a9402bc4-2817-5aa7-9306-0fc49b3ac729
+	fromColumn: Fact_Geography.Fiscal_Year
+	toColumn: Dim_Year.Fiscal_Year
+

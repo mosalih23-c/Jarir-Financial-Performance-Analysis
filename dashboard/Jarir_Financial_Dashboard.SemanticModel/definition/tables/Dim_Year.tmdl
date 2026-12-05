@@ -1,0 +1,50 @@
+table 'Dim_Year'
+	lineageTag: 2ae992f3-c0f3-519a-88ff-de5b46c4d1dd
+
+	column 'Fiscal_Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 44e37c79-2875-5dc1-a708-fa4388556f18
+		summarizeBy: none
+		sourceColumn: Fiscal_Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Year_Label'
+		dataType: string
+		lineageTag: 350016f6-42c0-5cef-8b3d-b4e864f573a1
+		summarizeBy: none
+		sourceColumn: Year_Label
+		sortByColumn: 'Fiscal_Year'
+
+		annotation SummarizationSetBy = User
+
+	column 'Has_Income_Detail'
+		dataType: string
+		isHidden
+		lineageTag: 8d13510b-9d94-5bfa-a2b9-820e35283e94
+		summarizeBy: none
+		sourceColumn: Has_Income_Detail
+
+		annotation SummarizationSetBy = User
+
+	column 'Has_Geography'
+		dataType: string
+		isHidden
+		lineageTag: 37fc317e-41d7-54ed-bc5d-2644bfb18bfc
+		summarizeBy: none
+		sourceColumn: Has_Geography
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim_Year' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(ExcelPath), null, true),
+				    Years = Source{[Item="tbl_Year",Kind="Table"]}[Data],
+				    ChangedTypes = Table.TransformColumnTypes(Years, {{"Fiscal_Year", Int64.Type}, {"Year_Label", type text}, {"Has_Income_Detail", type text}, {"Has_Geography", type text}})
+				in
+				    ChangedTypes
+
+	annotation PBI_ResultType = Table
